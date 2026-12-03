@@ -3,15 +3,6 @@ class Acton < Formula
   homepage "https://acton.now/"
   license "BSD-3-Clause"
 
-  bottle do
-    root_url "https://github.com/actonlang/homebrew-acton/releases/download/acton-0.31.0"
-    rebuild 2
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "5898a48dc97676e2682298edee56038cc2cc93c0c94540b2db2c8a3df7014f9b"
-    sha256 cellar: :any_skip_relocation, tahoe:        "78b2286d072adc4d999dea36a346290dfb653f7c873da52a98cbed3b2e1836f3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "c5d1f4d7ac6dcfe57c5a27e28db14434e2b892bb83d483963813caabc22bf2d4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "277517e37268e0dd2e46307795e1fcfe6f964c5bc5237a2120b162c626233a25"
-  end
-
   head do
     url "https://github.com/actonlang/acton.git", branch: "main"
 
@@ -25,23 +16,23 @@ class Acton < Formula
   # actonlang/homebrew-acton repo
   on_macos do
     on_arm do
-      url "https://github.com/actonlang/acton/releases/download/v0.31.0/acton-macos-aarch64-0.31.0.tar.xz"
-      sha256 "5d62bf29bb360e3bca4f964ffbefe653719002c1c8d648d54e06957766691f4c"
+      url "https://github.com/actonlang/acton/releases/download/v0.32.0/acton-macos-aarch64-0.32.0.tar.xz"
+      sha256 "11220bf6aaeb49fa4e9188bb8a820dae6762e3bf95e4e28bea59763db21dbf74"
     end
     on_intel do
-      url "https://github.com/actonlang/acton/releases/download/v0.31.0/acton-macos-x86_64-0.31.0.tar.xz"
-      sha256 "5ff87561ec57cab1b6453765f226551433a364ac04428c394b6c20c840ebc32f"
+      url "https://github.com/actonlang/acton/releases/download/v0.32.0/acton-macos-x86_64-0.32.0.tar.xz"
+      sha256 "5c59efcfb7fd0192fac5c76a6c90346bd380790fc015f07bfa39987af117d832"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/actonlang/acton/releases/download/v0.31.0/acton-linux-aarch64-0.31.0.tar.xz"
-      sha256 "506d0ba6febbe14832bdb9ba5551efd02f7e95cae1dcbc1901ec1b766f2edacd"
+      url "https://github.com/actonlang/acton/releases/download/v0.32.0/acton-linux-aarch64-0.32.0.tar.xz"
+      sha256 "1e01636df175affc93cb59cae1ba4ddb732475a0c9029b47156b2ed4acd94b47"
     end
     on_intel do
-      url "https://github.com/actonlang/acton/releases/download/v0.31.0/acton-linux-x86_64-0.31.0.tar.xz"
-      sha256 "988bd17f5cd766678cee4d56634daf23cdc5b97be195dac79836714515c61dcb"
+      url "https://github.com/actonlang/acton/releases/download/v0.32.0/acton-linux-x86_64-0.32.0.tar.xz"
+      sha256 "96440810bd7d0e1cadc07c7ee85c9c8bb9b8bb221919841de6d5d1e52e7141a9"
     end
   end
 
@@ -77,8 +68,8 @@ class Acton < Formula
 
   test do
     # On macOS, brew test puts the SDK include directory in CPATH. clang, which
-    # zig runs, then finds the SDK C headers before the libc++ headers, and the
-    # C++ files of snappy-c do not compile.
+    # zig runs, then finds the SDK C headers before the libc++ headers, and
+    # libc++, which zig builds for every program, does not compile.
     ENV.delete "CPATH"
 
     testapp = (testpath/"hello.act")
